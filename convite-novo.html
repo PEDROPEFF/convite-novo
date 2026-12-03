@@ -249,6 +249,13 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
 @media(max-width:560px){.destaque-palco{height:clamp(470px,128vw,560px)}}
 @media(prefers-reduced-motion:reduce){.circular-carousel__stage,.circular-carousel__reel{transition:none}.circular-carousel__caption,.circular-carousel__title{animation:none}}
 @media print{.grupo{display:none}}
+
+/* ---------- Reconhecimento OLITEF: subtítulos e palco das escolas ---------- */
+.grupo-sub{display:flex;align-items:center;justify-content:center;gap:14px;margin:clamp(26px,3vw,40px) auto 0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.grupo-sub::before,.grupo-sub::after{content:'';width:clamp(28px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,#d6ad5599)}
+.grupo-sub::after{transform:scaleX(-1)}
+.palco-escolas{height:clamp(560px,50vw,680px)}
+@media(max-width:560px){.palco-escolas{height:clamp(480px,128vw,540px)}}
 </style>
 </head>
 <body>
@@ -321,8 +328,11 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
  </div>
 <div class="grupo" role="group" aria-labelledby="grupo-olitef">
   <h3 id="grupo-olitef">Reconhecimento OLITEF</h3>
-  <p class="grupo-nota">Medalhas de reconhecimento pela realização da Olimpíada do Tesouro Direto de Educação Financeira.</p>
+  <p class="grupo-nota">Escolas, professores e alunos reconhecidos pela realização da Olimpíada do Tesouro Direto de Educação Financeira.</p>
+  <h4 class="grupo-sub">Professores</h4>
   <div class="destaque-palco"><div id="olitef-carrossel"></div></div>
+  <h4 class="grupo-sub">Alunos</h4>
+  <div class="destaque-palco palco-escolas"><div id="olitef-escolas-carrossel"></div></div>
  </div>
 </section>
 <div class="bar-wrap"><section class="bar" id="faixa" aria-label="Data, horário e local do evento">
@@ -1340,6 +1350,43 @@ function circularCarousel(root, o) {
     depthFade: 0.7,
     innerShade: 0.92,
     cornerRadius: 0
+  });
+})();
+
+/* ---------- Reconhecimento OLITEF: escolas e alunos ---------- */
+(function olitefEscolas() {
+  const root = document.querySelector('#olitef-escolas-carrossel');
+  if (!root) return;
+  const escolas = [
+    { src: 'premiados/olitef-escola-creuza-abess-farah.webp', title: 'Creuza Abess Farah', subtitle: 'Escola Municipal', meta: '10 estudantes' },
+    { src: 'premiados/olitef-escola-delphina-aziz.webp', title: 'Delphina Aziz', subtitle: 'Escola Municipal', meta: '3 estudantes' },
+    { src: 'premiados/olitef-escola-lina-gomes-da-silva.webp', title: 'Dona Lina Gomes da Silva', subtitle: 'Escola Municipal', meta: '4 estudantes' },
+    { src: 'premiados/olitef-escola-maria-silva-da-costa.webp', title: 'Dona Maria Silva da Costa', subtitle: 'Escola Municipal', meta: '2 estudantes' },
+    { src: 'premiados/olitef-escola-manoel-gomes-macedo.webp', title: 'Manoel Gomes Macedo', subtitle: 'Escola Municipal', meta: '1 estudante' },
+    { src: 'premiados/olitef-escola-marcos-benicio-rios.webp', title: 'Marcos Benício Rios', subtitle: 'Escola Municipal', meta: '4 estudantes' },
+    { src: 'premiados/olitef-escola-noemi-santos-pereira.webp', title: 'Noemi Santos Pereira', subtitle: 'Escola Municipal de Tempo Integral', meta: '3 estudantes' },
+    { src: 'premiados/olitef-escola-procopio-maranhao.webp', title: 'Procópio Maranhão', subtitle: 'Escola Municipal', meta: '5 estudantes' },
+    { src: 'premiados/olitef-escola-joao-alves-batista.webp', title: 'Professor João Alves Batista', subtitle: 'Escola Municipal', meta: '12 estudantes' },
+    { src: 'premiados/olitef-escola-maria-auxiliadora.webp', title: 'Professora Maria Auxiliadora Mesquita Simas', subtitle: 'Escola Municipal', meta: '5 estudantes' }
+  ];
+  const estreito = matchMedia('(max-width: 560px)').matches;
+  circularCarousel(root, {
+    items: escolas.concat(escolas),
+    unique: escolas.length,
+    label: 'Escolas e alunos reconhecidos na OLITEF 2026',
+    preset: 'cylinder',
+    intro: 'rise',
+    cardWidth: estreito ? 270 : 360,
+    aspectRatio: 1199 / 1312,
+    gap: estreito ? 20 : 30,
+    speed: 3.5,
+    tiles: 3,
+    minFit: estreito ? 0.86 : 0.92,
+    captions: true,
+    captionSpace: estreito ? 118 : 128,
+    fadeColor: '#031a12',
+    depthFade: 0.7,
+    cornerRadius: 10
   });
 })();
 </script>
