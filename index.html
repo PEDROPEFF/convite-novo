@@ -327,6 +327,11 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
   <p class="grupo-nota">Professoras finalistas da Olimpíada em Iranduba.</p>
   <div class="destaque-palco"><div id="olimpiada-carrossel"></div></div>
  </div>
+<div class="grupo" role="group" aria-labelledby="grupo-olitef">
+  <h3 id="grupo-olitef">Reconhecimento OLITEF</h3>
+  <p class="grupo-nota">Medalhas de reconhecimento pela realização da Olimpíada do Tesouro Direto de Educação Financeira.</p>
+  <div class="destaque-palco"><div id="olitef-carrossel"></div></div>
+ </div>
 </section>
 <div class="bar-wrap"><section class="bar" id="faixa" aria-label="Data, horário e local do evento">
  <time class="date-block" datetime="2026-12-09"><span class="day" id="dia">09</span><span class="month">dezembro<small>2026</small></span></time>
@@ -1279,6 +1284,70 @@ function circularCarousel(root, o) {
     fadeColor: '#031a12',
     depthFade: 0.7,
     cornerRadius: 10
+  });
+})();
+
+/* ---------- Reconhecimento OLITEF: medalhas ---------- */
+(function reconhecimentoOlitef() {
+  const root = document.querySelector('#olitef-carrossel');
+  if (!root) return;
+  const medalhas = [
+    { src: 'premiados/olitef-abilene.webp', title: 'Profª. Abilene' },
+    { src: 'premiados/olitef-adarcley.webp', title: 'Profª. Adarcley' },
+    { src: 'premiados/olitef-andre.webp', title: 'Prof. André' },
+    { src: 'premiados/olitef-angelo.webp', title: 'Prof. Ângelo' },
+    { src: 'premiados/olitef-antonia.webp', title: 'Profª. Antônia' },
+    { src: 'premiados/olitef-augusto.webp', title: 'Prof. Augusto' },
+    { src: 'premiados/olitef-cesar.webp', title: 'Prof. César' },
+    { src: 'premiados/olitef-cristiano.webp', title: 'Prof. Cristiano' },
+    { src: 'premiados/olitef-divana.webp', title: 'Profª. Divana' },
+    { src: 'premiados/olitef-edianny.webp', title: 'Profª. Edianny' },
+    { src: 'premiados/olitef-edivan.webp', title: 'Prof. Edivan' },
+    { src: 'premiados/olitef-ednelza.webp', title: 'Profª. Ednelza' },
+    { src: 'premiados/olitef-elcima.webp', title: 'Profª. Elcima' },
+    { src: 'premiados/olitef-elda.webp', title: 'Profª. Elda' },
+    { src: 'premiados/olitef-eunice.webp', title: 'Profª. Eunice' },
+    { src: 'premiados/olitef-france.webp', title: 'Prof. France' },
+    { src: 'premiados/olitef-francelia.webp', title: 'Profª. Francélia' },
+    { src: 'premiados/olitef-francisco.webp', title: 'Prof. Francisco' },
+    { src: 'premiados/olitef-franco.webp', title: 'Prof. Franco' },
+    { src: 'premiados/olitef-ivan.webp', title: 'Prof. Ivan' },
+    { src: 'premiados/olitef-luiz-fernando.webp', title: 'Prof. Luiz Fernando' },
+    { src: 'premiados/olitef-manoel.webp', title: 'Prof. Manoel' },
+    { src: 'premiados/olitef-marcio.webp', title: 'Prof. Márcio' },
+    { src: 'premiados/olitef-maria-das-dores.webp', title: 'Profª. Maria das Dores' },
+    { src: 'premiados/olitef-marialvi.webp', title: 'Prof. Marialvi' },
+    { src: 'premiados/olitef-nathaly.webp', title: 'Profª. Náthaly' },
+    { src: 'premiados/olitef-pierre.webp', title: 'Prof. Pierre' },
+    { src: 'premiados/olitef-radames.webp', title: 'Prof. Radamés' },
+    { src: 'premiados/olitef-randolpho.webp', title: 'Prof. Randolpho' },
+    { src: 'premiados/olitef-robson.webp', title: 'Prof. Robson' },
+    { src: 'premiados/olitef-rogerio.webp', title: 'Prof. Rogério' },
+    { src: 'premiados/olitef-thelma.webp', title: 'Profª. Thelma' },
+    { src: 'premiados/olitef-thiago.webp', title: 'Prof. Thiago' },
+    { src: 'premiados/olitef-valdemarina.webp', title: 'Profª. Valdemarina' },
+    { src: 'premiados/olitef-victor.webp', title: 'Prof. Victor' },
+    { src: 'premiados/olitef-wendell.webp', title: 'Prof. Wendell' }
+  ];
+  const estreito = matchMedia('(max-width: 560px)').matches;
+  /* As medalhas são redondas com fundo transparente; innerShade alto evita sombra quadrada atrás delas no verso do anel. */
+  circularCarousel(root, {
+    items: medalhas,
+    label: 'Medalhas de reconhecimento OLITEF 2026',
+    preset: 'cylinder',
+    intro: 'rise',
+    cardWidth: estreito ? 250 : 290,
+    aspectRatio: 1,
+    gap: estreito ? 18 : 26,
+    speed: 3.5,
+    tiles: 3,
+    minFit: estreito ? 0.86 : 0.92,
+    captions: true,
+    captionSpace: estreito ? 84 : 92,
+    fadeColor: '#031a12',
+    depthFade: 0.7,
+    innerShade: 0.92,
+    cornerRadius: 0
   });
 })();
 </script>
