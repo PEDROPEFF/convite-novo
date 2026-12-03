@@ -254,8 +254,10 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
 .grupo-sub{display:flex;align-items:center;justify-content:center;gap:14px;margin:clamp(26px,3vw,40px) auto 0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
 .grupo-sub::before,.grupo-sub::after{content:'';width:clamp(28px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,#d6ad5599)}
 .grupo-sub::after{transform:scaleX(-1)}
-.palco-escolas{height:clamp(560px,50vw,680px)}
-@media(max-width:560px){.palco-escolas{height:clamp(480px,128vw,540px)}}
+.palco-alunos{height:clamp(560px,50vw,680px)}
+.palco-faixas{height:clamp(380px,34vw,470px)}
+@media(max-width:560px){.palco-faixas{height:clamp(300px,82vw,340px)}}
+@media(max-width:560px){.palco-alunos{height:clamp(480px,128vw,540px)}}
 </style>
 </head>
 <body>
@@ -329,10 +331,12 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
 <div class="grupo" role="group" aria-labelledby="grupo-olitef">
   <h3 id="grupo-olitef">Reconhecimento OLITEF</h3>
   <p class="grupo-nota">Escolas, professores e alunos reconhecidos pela realização da Olimpíada do Tesouro Direto de Educação Financeira.</p>
+  <h4 class="grupo-sub">Escolas</h4>
+  <div class="destaque-palco palco-faixas"><div id="olitef-escolas-carrossel"></div></div>
   <h4 class="grupo-sub">Professores</h4>
   <div class="destaque-palco"><div id="olitef-carrossel"></div></div>
   <h4 class="grupo-sub">Alunos</h4>
-  <div class="destaque-palco palco-escolas"><div id="olitef-escolas-carrossel"></div></div>
+  <div class="destaque-palco palco-alunos"><div id="olitef-alunos-carrossel"></div></div>
  </div>
 </section>
 <div class="bar-wrap"><section class="bar" id="faixa" aria-label="Data, horário e local do evento">
@@ -1353,9 +1357,9 @@ function circularCarousel(root, o) {
   });
 })();
 
-/* ---------- Reconhecimento OLITEF: escolas e alunos ---------- */
-(function olitefEscolas() {
-  const root = document.querySelector('#olitef-escolas-carrossel');
+/* ---------- Reconhecimento OLITEF: alunos ---------- */
+(function olitefAlunos() {
+  const root = document.querySelector('#olitef-alunos-carrossel');
   if (!root) return;
   const escolas = [
     { src: 'premiados/olitef-escola-creuza-abess-farah.webp', title: 'Creuza Abess Farah', subtitle: 'Escola Municipal', meta: '10 estudantes' },
@@ -1373,7 +1377,7 @@ function circularCarousel(root, o) {
   circularCarousel(root, {
     items: escolas.concat(escolas),
     unique: escolas.length,
-    label: 'Escolas e alunos reconhecidos na OLITEF 2026',
+    label: 'Alunos reconhecidos na OLITEF 2026',
     preset: 'cylinder',
     intro: 'rise',
     cardWidth: estreito ? 270 : 360,
@@ -1384,6 +1388,43 @@ function circularCarousel(root, o) {
     minFit: estreito ? 0.86 : 0.92,
     captions: true,
     captionSpace: estreito ? 118 : 128,
+    fadeColor: '#031a12',
+    depthFade: 0.7,
+    cornerRadius: 10
+  });
+})();
+
+/* ---------- Reconhecimento OLITEF: escolas ---------- */
+(function olitefEscolas() {
+  const root = document.querySelector('#olitef-escolas-carrossel');
+  if (!root) return;
+  const escolas = [
+    { src: 'premiados/olitef-faixa-delphina-aziz.webp', title: 'Delphina Aziz', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-lima-gomes-da-silva.webp', title: 'Dona Lima Gomes da Silva', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-maria-silva-da-costa.webp', title: 'Dona Maria Silva da Costa', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-jovino-coelho.webp', title: 'Jovino Coelho', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-manoel-gomes-macedo.webp', title: 'Manoel Gomes Macedo', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-marcos-benicio-rios.webp', title: 'Marcos Benício Rios', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-maria-arlete-coriolano.webp', title: 'Maria Arlete Coriolano', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-noemi-santos-pereira.webp', title: 'Noemi Santos Pereira', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-procopio-maranhao.webp', title: 'Procópio Maranhão', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-joao-alves-batista.webp', title: 'Professor João Alves Batista', subtitle: 'Escola Municipal' },
+    { src: 'premiados/olitef-faixa-maria-auxiliadora.webp', title: 'Professora Maria Auxiliadora Mesquita Simas', subtitle: 'Escola Municipal' }
+  ];
+  const estreito = matchMedia('(max-width: 560px)').matches;
+  circularCarousel(root, {
+    items: escolas,
+    label: 'Escolas reconhecidas na OLITEF 2026',
+    preset: 'cylinder',
+    intro: 'rise',
+    cardWidth: estreito ? 300 : 520,
+    aspectRatio: 1600 / 536,
+    gap: estreito ? 16 : 26,
+    speed: 3.5,
+    tiles: 3,
+    minFit: estreito ? 0.86 : 0.92,
+    captions: true,
+    captionSpace: estreito ? 104 : 112,
     fadeColor: '#031a12',
     depthFade: 0.7,
     cornerRadius: 10
