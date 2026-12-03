@@ -702,7 +702,7 @@ function circularCarousel(root, o) {
     panorama: { axis: 'y', tilt: 0, perspective: 0, curve: 1, spread: 1, inward: true, billboard: false, backfaces: false, window: 0 }
   };
   const INTRO_LENGTH = { assemble: 1500, rise: 1400, spin: 1800, none: 0 };
-  const TILES = 8, OVERLAP = 2.5, DRAG_THRESHOLD = 5, SPRING = 118, SETTLE_SPEED = 9, TO_RAD = Math.PI / 180;
+  const OVERLAP = 2.5, DRAG_THRESHOLD = 5, SPRING = 118, SETTLE_SPEED = 9, TO_RAD = Math.PI / 180;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const wrap = d => ((((d + 180) % 360) + 360) % 360) - 180;
   const easeOut = t => 1 - Math.pow(1 - t, 4);
@@ -715,7 +715,7 @@ function circularCarousel(root, o) {
     preset: 'cylinder', intro: 'rise', cardWidth: 220, aspectRatio: 1, gap: 25, autoplay: 'drift', speed: 14, interval: 3,
     direction: 'left', draggable: true, momentum: 0.6, snap: true, pauseOnHover: true, focusOnClick: true, parallax: 0.3,
     stretch: 0.5, depthFade: 0.55, fadeColor: '#000000', innerShade: 0.6, cornerRadius: 12, captions: false,
-    captionSpace: 76, overscan: 1, label: 'Carrossel de imagens'
+    captionSpace: 76, overscan: 1, minFit: 0, tiles: 8, label: 'Carrossel de imagens'
   }, o);
 
   const list = opt.items;
@@ -740,7 +740,7 @@ function circularCarousel(root, o) {
   })();
 
   const tiles = (() => {
-    const total = curveValue > 0.001 ? TILES : 1;
+    const total = curveValue > 0.001 ? Math.max(1, Math.round(opt.tiles)) : 1;
     const length = along / total;
     const bend = curveValue > 0.001 ? radius / curveValue : 0;
     return Array.from({ length: total }, (_, index) => {
@@ -913,7 +913,7 @@ function circularCarousel(root, o) {
         }
       }
     }
-    const fit = Math.min(1, width / Math.max(maxX - minX, 1), height / Math.max(maxY - minY, 1));
+    const fit = Math.min(1, height / Math.max(maxY - minY, 1), Math.max(opt.minFit, width / Math.max(maxX - minX, 1)));
     state.fit = fit;
     state.shift = -((minY + maxY) / 2) * fit - room / 2;
     state.drop = axis === 'x' ? (rect.width / fit) * 0.55 + s.cardW : (rect.height / fit) * 0.55 + s.cardH;
@@ -1186,29 +1186,56 @@ function circularCarousel(root, o) {
   const root = document.querySelector('#destaque-carrossel');
   if (!root) return;
   const professores = [
-    { src: 'premiados/juranice.webp', title: 'Juranice Gomes da Silva', subtitle: 'Escola Mun. Creuza Abess Farah', meta: '1º ano' },
-    { src: 'premiados/jorgina.webp', title: 'Jorgina Freitas', subtitle: 'Escola Municipal Prof. João Alves', meta: '1º ano' },
+    { src: 'premiados/aldenora-do-nascimento-barbosa.webp', title: 'Aldenora do Nascimento Barbosa', subtitle: 'Escola Municipal Ana Barbosa de Castro', meta: '1º ano' },
+    { src: 'premiados/cristina-lucena-maciel-navegante.webp', title: 'Cristina Lucena Maciel Navegante', subtitle: 'Escola Municipal Jovino Coelho', meta: '1º ano' },
+    { src: 'premiados/eliana-abreu.webp', title: 'Eliana Abreu', subtitle: 'Escola Municipal Segundo Ebling', meta: '1º ano' },
+    { src: 'premiados/eneiva-de-jesus-cardoso.webp', title: 'Eneiva de Jesus Cardoso', subtitle: 'Escola Municipal Maria Auxiliadora Mesquita Simas', meta: '1º ano' },
+    { src: 'premiados/jorgina-freitas.webp', title: 'Jorgina Freitas', subtitle: 'Escola Municipal Prof. João Alves', meta: '1º ano' },
+    { src: 'premiados/juranice-gomes-da-silva.webp', title: 'Juranice Gomes da Silva', subtitle: 'Escola Mun. Creuza Abess Farah', meta: '1º ano' },
+    { src: 'premiados/lindomar-lomas.webp', title: 'Lindomar Lomas', subtitle: 'Escola Municipal Maria Elítia Cavalcante', meta: '1º ano' },
+    { src: 'premiados/maria-do-carmo.webp', title: 'Maria do Carmo Ramos de Souza', subtitle: 'Escola Municipal Creuza Abess Farah', meta: '1º ano' },
+    { src: 'premiados/maria-vanessa.webp', title: 'Maria Vanessa da Silva Maciel', subtitle: 'Escola Municipal Delphina Aziz', meta: '1º ano' },
+    { src: 'premiados/mariolinda-batista-da-silva.webp', title: 'Mariolinda Batista da Silva', subtitle: 'Escola Municipal Marcos Benício Rios', meta: '1º ano' },
+    { src: 'premiados/melrilene-de-oliveira-barbosa.webp', title: 'Melrilene de Oliveira Barbosa', subtitle: 'Escola Municipal Nossa Senhora de Nazaré', meta: '1º ano' },
+    { src: 'premiados/romilce-pereira-fernandes.webp', title: 'Romilce Pereira Fernandes', subtitle: 'Escola Municipal Guido Affonso Hickmann', meta: '1º ano' },
+    { src: 'premiados/rozilene-de-araujo-do-nascimento.webp', title: 'Rozilene de Araújo do Nascimento', subtitle: 'Escola Municipal Bom Jesus', meta: '1º ano' },
+    { src: 'premiados/sigrid-marques-de-castro.webp', title: 'Sigrid Marques de Castro', subtitle: 'Escola Municipal Irmã Bruna Coderni', meta: '1º ano' },
+    { src: 'premiados/zeneide-silva-de-souza.webp', title: 'Zeneide Silva de Souza', subtitle: 'Escola Municipal Manoel Gomes Macedo', meta: '1º ano' },
+    { src: 'premiados/alcigleice.webp', title: 'Alcigleice da Silva Costa', subtitle: 'Escola Municipal Ana Barbosa de Castro', meta: '2º ano' },
+    { src: 'premiados/doroteia-carneiro-da-silva.webp', title: 'Dorotéia Carneiro da Silva', subtitle: 'Escola Municipal Segundo Ebling', meta: '2º ano' },
+    { src: 'premiados/elisangela-lopes-da-silva.webp', title: 'Elisangela Lopes da Silva', subtitle: 'Escola Municipal Maria Auxiliadora Mesquita Simas', meta: '2º ano' },
+    { src: 'premiados/eunice-da-silva-souza.webp', title: 'Eunice da Silva Souza', subtitle: 'Escola Municipal Prof. Cícero Monteiro', meta: '2º ano' },
+    { src: 'premiados/fernanda-enne-hayden-de-oliveira.webp', title: 'Fernanda Enne Hayden de Oliveira', subtitle: 'Escola Mun. Bom Jesus', meta: '2º ano' },
+    { src: 'premiados/francislande-pereira.webp', title: 'Francislande Pereira', subtitle: 'Escola Municipal Santa Luzia I', meta: '2º ano' },
+    { src: 'premiados/gisely.webp', title: 'Gisely de Castro Leão', subtitle: 'Escola Municipal Manoel Gomes Macêdo', meta: '2º ano B' },
     { src: 'premiados/jardelson.webp', title: 'Jardelson Gomes de Melo', subtitle: 'Escola Municipal Prof. João Alves Batista', meta: '2º ano' },
-    { src: 'premiados/eunice.webp', title: 'Eunice da Silva Souza', subtitle: 'Escola Municipal Prof. Cícero Monteiro', meta: '2º ano' }
+    { src: 'premiados/karolayne.webp', title: 'Karolayne Falcão de Souza', subtitle: 'Escola Municipal Segundo Ebling', meta: '2º ano' },
+    { src: 'premiados/lena-sinara-sousa.webp', title: 'Lena Sinara Sousa', subtitle: 'Escola Municipal Manoel Macêdo', meta: '2º ano' },
+    { src: 'premiados/mara-mendonca.webp', title: 'Mara Mendonça', subtitle: 'Escola Municipal Socorro da Silva Pinheiro', meta: '2º ano' },
+    { src: 'premiados/maria-da-conceicao-moura.webp', title: 'Maria da Conceição Moura', subtitle: 'Escola Municipal Érvila Souza de Assis', meta: '2º ano' },
+    { src: 'premiados/marlinda-monteiro.webp', title: 'Marlinda Monteiro', subtitle: 'Escola Municipal Marcos Benício Rios', meta: '2º ano' },
+    { src: 'premiados/raimunda-barroso-maquine.webp', title: 'Raimunda Barroso Maquiné', subtitle: 'Escola Municipal Guido Affonso', meta: '2º ano' },
+    { src: 'premiados/sandra-sampaio-santarem.webp', title: 'Sandra Sampaio Santarém', subtitle: 'Escola Municipal Delphina Aziz', meta: '2º ano' },
+    { src: 'premiados/sione-da-silva-barbosa-hickmann.webp', title: 'Sione da Silva Barbosa', subtitle: 'Escola Municipal Guido Affonso Hickmann', meta: '2º ano' },
+    { src: 'premiados/zeneide-mendes-de-menezes.webp', title: 'Zeneide Mendes de Menezes', subtitle: 'Escola Municipal Jovino Coelho', meta: '2º ano' }
   ];
   const estreito = matchMedia('(max-width: 560px)').matches;
-  /* Com só 4 cartazes o anel vira uma caixa; repetir a lista fecha um círculo de 8, e o contador continua contando 4. */
+  /* 32 cartazes, do 1º ao 2º ano. O anel não cabe inteiro na tela: minFit mantém o cartaz da frente legível e o resto passa das bordas. */
   circularCarousel(root, {
-    items: professores.concat(professores),
-    unique: professores.length,
+    items: professores,
     label: 'Professores destaque 2026',
     preset: 'cylinder',
     intro: 'rise',
-    cardWidth: estreito ? 260 : 300,
-    aspectRatio: 720 / 961,
-    gap: 34,
-    speed: 12,
+    cardWidth: estreito ? 250 : 290,
+    aspectRatio: 540 / 720,
+    gap: estreito ? 22 : 30,
+    speed: 3.5,
+    tiles: 3,
+    minFit: estreito ? 0.86 : 0.92,
     captions: true,
     captionSpace: estreito ? 118 : 128,
-    /* No celular o anel passa das bordas: o cartaz da frente fica grande e os laterais somem no corte. */
-    overscan: estreito ? 1.9 : 1,
     fadeColor: '#031a12',
-    depthFade: 0.6,
+    depthFade: 0.7,
     cornerRadius: 10
   });
 })();
