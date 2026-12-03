@@ -315,6 +315,11 @@ footer .insta-sub{display:flex;width:fit-content;margin:16px auto 0;padding:10px
   <p class="grupo-nota">Arraste para girar ou toque em um cartaz.</p>
   <div class="destaque-palco"><div id="destaque-carrossel"></div></div>
  </div>
+<div class="grupo" role="group" aria-labelledby="grupo-olimpiada">
+  <h3 id="grupo-olimpiada">Olimpíada de Língua Portuguesa</h3>
+  <p class="grupo-nota">Professoras finalistas da Olimpíada em Iranduba.</p>
+  <div class="destaque-palco"><div id="olimpiada-carrossel"></div></div>
+ </div>
 </section>
 <div class="bar-wrap"><section class="bar" id="faixa" aria-label="Data, horário e local do evento">
  <time class="date-block" datetime="2026-12-09"><span class="day" id="dia">09</span><span class="month">dezembro<small>2026</small></span></time>
@@ -1230,6 +1235,36 @@ function circularCarousel(root, o) {
     aspectRatio: 540 / 720,
     gap: estreito ? 22 : 30,
     speed: 3.5,
+    tiles: 3,
+    minFit: estreito ? 0.86 : 0.92,
+    captions: true,
+    captionSpace: estreito ? 118 : 128,
+    fadeColor: '#031a12',
+    depthFade: 0.7,
+    cornerRadius: 10
+  });
+})();
+
+/* ---------- Olimpíada de Língua Portuguesa: professoras finalistas ---------- */
+(function olimpiadaDestaque() {
+  const root = document.querySelector('#olimpiada-carrossel');
+  if (!root) return;
+  const finalistas = [
+    { src: 'premiados/olimpiada-cristiane.webp', title: 'Cristiane Martins Evangelista', subtitle: 'Escola Nossa Senhora de Nazaré', meta: 'Biografia' },
+    { src: 'premiados/olimpiada-suzy.webp', title: 'Suzy Thayane Johnson Machado dos Santos', subtitle: 'Escola Professor Cícero Monteiro', meta: 'Poema' },
+    { src: 'premiados/olimpiada-flavione.webp', title: 'Flavione Santos de Souza', subtitle: 'Escola Municipal Dona Lina Gomes da Silva', meta: 'Artigo de Opinião' }
+  ];
+  const estreito = matchMedia('(max-width: 560px)').matches;
+  circularCarousel(root, {
+    items: finalistas.concat(finalistas),
+    unique: finalistas.length,
+    label: 'Professoras finalistas da Olimpíada de Língua Portuguesa',
+    preset: 'cylinder',
+    intro: 'rise',
+    cardWidth: estreito ? 230 : 270,
+    aspectRatio: 540 / 675,
+    gap: estreito ? 20 : 28,
+    speed: 4,
     tiles: 3,
     minFit: estreito ? 0.86 : 0.92,
     captions: true,
